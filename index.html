@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Event Portal - Discover Amazing Events</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f5f7fb 0%, #e8eef7 100%);
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, var(--primary) 0%, #1557b0 100%);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .hero-section h1 {
+      font-size: 42px;
+      margin-bottom: 15px;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-section p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      opacity: 0.95;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-auth {
+      padding: 14px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-width: 160px;
+    }
+
+    .btn-login {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-signup {
+      background: var(--secondary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 109, 0, 0.3);
+    }
+
+    .btn-signup:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 109, 0, 0.4);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* District Section */
+    .districts-section {
+      margin-bottom: 60px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-header h2 {
+      font-size: 32px;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .section-header p {
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+
+    .districts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .district-card-front {
+      position: relative;
+      cursor: pointer;
+      height: 200px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .district-card-front::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+      z-index: 1;
+    }
+
+    .district-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      font-size: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.3;
+    }
+
+    .district-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      z-index: 2;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .district-icon-large {
+      font-size: 50px;
+      margin-bottom: 12px;
+    }
+
+    .district-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .district-count {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .district-card-front:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+    }
+
+    .district-card-front.primary {
+      background: linear-gradient(135deg, var(--primary) 0%, #1557b0 100%);
+    }
+
+    .district-card-front.secondary {
+      background: linear-gradient(135deg, var(--secondary) 0%, #e65100 100%);
+    }
+
+    .district-card-front.accent {
+      background: linear-gradient(135deg, var(--accent) 0%, #00897b 100%);
+    }
+
+    .district-card-front.success {
+      background: linear-gradient(135deg, var(--success) 0%, #2e7d32 100%);
+    }
+
+    .district-card-front.warning {
+      background: linear-gradient(135deg, var(--warning) 0%, #f57f17 100%);
+    }
+
+    .district-card-front.danger {
+      background: linear-gradient(135deg, var(--danger) 0%, #c62828 100%);
+    }
+
+    /* Featured Events */
+    .featured-section {
+      margin-bottom: 60px;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .featured-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .featured-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+    }
+
+    .featured-banner {
+      height: 150px;
+      background: linear-gradient(135deg, var(--primary), #1557b0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-banner::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    .featured-banner.secondary {
+      background: linear-gradient(135deg, var(--secondary), #e65100);
+    }
+
+    .featured-banner.accent {
+      background: linear-gradient(135deg, var(--accent), #00897b);
+    }
+
+    .featured-content {
+      padding: 20px;
+    }
+
+    .featured-content h3 {
+      color: var(--text-primary);
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .featured-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 15px;
+    }
+
+    .featured-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .featured-btn {
+      width: 100%;
+      padding: 10px !important;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark)) !important;
+      color: white !important;
+      border: none !important;
+      border-radius: 6px !important;
+      font-weight: 600 !important;
+      cursor: pointer !important;
+      transition: all 0.3s ease !important;
+      margin: 0 !important;
+      font-size: 14px !important;
+    }
+
+    .featured-btn:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3) !important;
+    }
+
+    /* Quick Access */
+    .quick-access {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      text-align: center;
+    }
+
+    .quick-access h3 {
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      font-size: 20px;
+    }
+
+    .quick-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .quick-btn {
+      padding: 12px 24px !important;
+      background: var(--primary-light) !important;
+      color: var(--primary) !important;
+      border: 2px solid var(--primary) !important;
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+      cursor: pointer !important;
+      transition: all 0.3s ease !important;
+      margin: 0 !important;
+      font-size: 14px !important;
+    }
+
+    .quick-btn:hover {
+      background: var(--primary) !important;
+      color: white !important;
+    }
+
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 32px;
+      }
+
+      .hero-section p {
+        font-size: 16px;
+      }
+
+      .districts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .district-card-front {
+        height: 150px;
+      }
+
+      .district-icon-large {
+        font-size: 40px;
+      }
+
+      .featured-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-buttons {
+        gap: 10px;
+      }
+
+      .btn-auth {
+        flex: 1;
+        min-width: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="logo">📅</div>
+        <span>Campus Event Portal</span>
+      </div>
+      <div class="search-container">
+        <input type="text" id="search" class="search-bar" placeholder="🔍 Search events...">
+        <div id="search-results" class="search-results" style="display:none;">
+          <div id="search-results-list"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <div class="hero-icon">🎉</div>
+      <h1>Discover Campus Events</h1>
+      <p>Find and register for amazing events happening on your campus</p>
+      <div class="auth-buttons">
+        <button class="btn-auth btn-login" onclick="goToLogin()">Sign In</button>
+        <button class="btn-auth btn-signup" onclick="goToCreateEvent()">Create Event</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Districts Section -->
+    <div class="districts-section">
+      <div class="section-header">
+        <h2>📍 Browse by Venue</h2>
+        <p>Explore events happening at your favorite venues</p>
+      </div>
+
+      <div class="districts-grid">
+        <div class="district-card-front primary" onclick="browseDistrict('Shantai Auditorium 3rd Floor')">
+          <div class="district-bg">🎪</div>
+          <div class="district-content">
+            <div class="district-icon-large">🎪</div>
+            <div class="district-name">Shantai Auditorium</div>
+            <div class="district-count">3 events</div>
+          </div>
+        </div>
+
+        <div class="district-card-front secondary" onclick="browseDistrict('Open Area')">
+          <div class="district-bg">🌳</div>
+          <div class="district-content">
+            <div class="district-icon-large">🌳</div>
+            <div class="district-name">Open Area</div>
+            <div class="district-count">3 events</div>
+          </div>
+        </div>
+
+        <div class="district-card-front accent" onclick="browseDistrict('Ganpati')">
+          <div class="district-bg">🕉️</div>
+          <div class="district-content">
+            <div class="district-icon-large">🕉️</div>
+            <div class="district-name">Ganpati</div>
+            <div class="district-count">3 events</div>
+          </div>
+        </div>
+
+        <div class="district-card-front success" onclick="browseDistrict('Sports')">
+          <div class="district-bg">⚽</div>
+          <div class="district-content">
+            <div class="district-icon-large">⚽</div>
+            <div class="district-name">Sports</div>
+            <div class="district-count">2 events</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Access -->
+    <div class="quick-access">
+      <h3>🚀 Quick Access</h3>
+      <div class="quick-buttons">
+        <button class="quick-btn" onclick="goToLogin()">Browse All Events</button>
+        <button class="quick-btn" onclick="goToCreateEvent()">Host an Event</button>
+        <button class="quick-btn" onclick="goToLogin()">My Events</button>
+      </div>
+    </div>
+
+    <!-- Featured Events -->
+    <div class="featured-section">
+      <div class="section-header">
+        <h2>🌟 Featured Events</h2>
+        <p>Don't miss these exciting upcoming events</p>
+      </div>
+
+      <div class="featured-grid">
+        <div class="featured-card">
+          <div class="featured-banner">📚</div>
+          <div class="featured-content">
+            <h3>Tech Workshop 2026</h3>
+            <div class="featured-meta">
+              <div class="featured-meta-item">📅 Jan 15, 2026</div>
+              <div class="featured-meta-item">📍 Shantai Auditorium 3rd Floor</div>
+              <div class="featured-meta-item">👥 150 spots</div>
+            </div>
+            <button class="featured-btn" onclick="goToLogin()">Register Now</button>
+          </div>
+        </div>
+
+        <div class="featured-card">
+          <div class="featured-banner secondary">🎭</div>
+          <div class="featured-content">
+            <h3>Annual Cultural Fest</h3>
+            <div class="featured-meta">
+              <div class="featured-meta-item">📅 Jan 25, 2026</div>
+              <div class="featured-meta-item">📍 Open Area</div>
+              <div class="featured-meta-item">👥 1000 spots</div>
+            </div>
+            <button class="featured-btn" onclick="goToLogin()">Register Now</button>
+          </div>
+        </div>
+
+        <div class="featured-card">
+          <div class="featured-banner accent">⚽</div>
+          <div class="featured-content">
+            <h3>Annual Sports Championship</h3>
+            <div class="featured-meta">
+              <div class="featured-meta-item">📅 Jan 20, 2026</div>
+              <div class="featured-meta-item">📍 Sports</div>
+              <div class="featured-meta-item">👥 500 spots</div>
+            </div>
+            <button class="featured-btn" onclick="goToLogin()">Register Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/events.js"></script>
+
+  <script>
+    // Setup search functionality for index page
+    function setupSearch() {
+      const searchInput = document.getElementById("search");
+      const searchResults = document.getElementById("search-results");
+      const searchResultsList = document.getElementById("search-results-list");
+
+      searchInput.addEventListener("input", function(e) {
+        const query = e.target.value.trim();
+        
+        if (query.length === 0) {
+          searchResults.style.display = "none";
+          return;
+        }
+
+        const results = searchEvents(query);
+        
+        if (results.length === 0) {
+          searchResultsList.innerHTML = '<div class="search-no-results">No events found</div>';
+        } else {
+          searchResultsList.innerHTML = results.map(event => `
+            <div class="search-result-item" onclick="viewEvent(${event.id})">
+              <div class="search-result-title">${event.title}</div>
+              <div class="search-result-meta">
+                <span>📅 ${event.date}</span>
+                <span>📍 ${event.venue}</span>
+              </div>
+            </div>
+          `).join("");
+        }
+        
+        searchResults.style.display = "block";
+      });
+
+      // Close search results when clicking outside
+      document.addEventListener("click", function(e) {
+        if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+          searchResults.style.display = "none";
+        }
+      });
+    }
+
+    // Initialize on page load
+    window.addEventListener("DOMContentLoaded", setupSearch);
+  </script>
+
+</body>
+</html>
